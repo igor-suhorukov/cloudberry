@@ -37,7 +37,7 @@ services:
   # every "is the server still vanilla" comparison, against the patched server
   # built without assertions, as this one is.
   pg19-vanilla:
-    image: ${PG_VANILLA_IMAGE:-postgres:19rc1-trixie}
+    image: ${PG_VANILLA_IMAGE:-postgres:19.0-trixie}
     profiles: ["compare"]
 
   # The core patch series, built from the fork.
@@ -170,7 +170,7 @@ services:
       additional_contexts:
         cbsrc: ${CB_SRC:-../..}
       args:
-        PG_VANILLA_IMAGE: ${PG_VANILLA_IMAGE:-postgres:19rc1-trixie}
+        PG_VANILLA_IMAGE: ${PG_VANILLA_IMAGE:-postgres:19.0-trixie}
         PG_PATCHED_IMAGE: cloudberry/pg19-patched-noassert:latest
         CB_REF: ${CB_REF:-extension_postgresql_19}
     volumes:
@@ -198,7 +198,7 @@ services:
       additional_contexts:
         pgsrc: ${PG_SRC:-../../../postgres}
       args:
-        PG_REF: ${PG_VANILLA_REF:-origin/REL_19_STABLE}
+        PG_REF: ${PG_VANILLA_REF:-REL_19_0}
     user: root
     entrypoint: ["bash", "/vanilla/meson.sh"]
     volumes:

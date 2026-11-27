@@ -28,7 +28,7 @@
 # branch switch, and the same definition builds both refs:
 #
 #   PG_REF=REL_19_STABLE_CLOUDBERRY   the patch series   -> pg19-patched
-#   PG_REF=origin/REL_19_STABLE       vanilla PostgreSQL -> its build stage,
+#   PG_REF=REL_19_0                   vanilla PostgreSQL -> its build stage,
 #                                     for meson-vanilla's tests alone
 #
 # Those two differ only in that argument, which is what makes check 1's lists

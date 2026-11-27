@@ -91,7 +91,7 @@ configures anyway).
 
 ### The patched PostgreSQL 19
 
-The series is 24 commits on `REL_19_STABLE`, branch
+The series is 24 commits on PostgreSQL 19.0, the tag `REL_19_0`, branch
 [`REL_19_STABLE_CLOUDBERRY`](https://github.com/igor-suhorukov/postgres/tree/REL_19_STABLE_CLOUDBERRY)
 of `igor-suhorukov/postgres`, and it builds as any PostgreSQL 19 does. The
 options below are those of `docker/Dockerfile.pg`, the build the port is
@@ -180,7 +180,7 @@ tools run on Python 3 with PyGreSQL and psutil (`python3-pygresql`,
 ### gp_orca alone, for one node
 
 `-Dorca_single_node=true` builds `gp_orca` and nothing else, for one node
-of a PostgreSQL 19 without `gp_core` — vanilla `REL_19_STABLE` as well as
+of a PostgreSQL 19 without `gp_core` — vanilla 19.0 as well as
 the patched server, since `gp_orca` uses nothing of the core patch series.
 On one node ORCA's plans have no Motions, and what `gp_orca` asks of
 `gp_core` there it answers itself, as `gp_core` answers on a server of no
@@ -1038,7 +1038,7 @@ suites' ORCA passes again over udp2 and the proxy on request
 run --rm tests` runs them in the image built from the branches, and
 `... run --rm compare` checks that the patched server, built without
 assertions, still behaves as vanilla PostgreSQL 19, Docker Hub's
-`postgres:19rc1-trixie` -- among the checks, the instructions six workloads
+`postgres:19.0-trixie` -- among the checks, the instructions six workloads
 take on the two (check 9) -- and `... run --rm meson-vanilla` and
 `meson-patched` run PostgreSQL's own tests in each build's tree (check 1).  The suites: the module suites (among them `cluster`,
 a coordinator and two segments, and `hooks`, which drives every hook of the

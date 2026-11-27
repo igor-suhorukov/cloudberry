@@ -36,7 +36,7 @@ set -u
 . "$(dirname "${BASH_SOURCE[0]}")/../lib.sh"
 
 repo="${PG_SRC_REPO:-}"
-base="${PG_BASE_REF:-origin/REL_19_STABLE}"
+base="${PG_BASE_REF:-REL_19_0}"
 head="${PG_SERIES_REF:-REL_19_STABLE_CLOUDBERRY}"
 
 if [ -z "$repo" ] || [ ! -d "$repo/.git" ]; then

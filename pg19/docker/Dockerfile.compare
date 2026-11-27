@@ -29,7 +29,7 @@
 # they link against.  The patched server is the one built without assertions,
 # as PGDG's is.
 
-ARG PG_VANILLA_IMAGE=postgres:19rc1-trixie
+ARG PG_VANILLA_IMAGE=postgres:19.0-trixie
 ARG PG_PATCHED_IMAGE=cloudberry/pg19-patched-noassert:latest
 ARG CB_REF=extension_postgresql_19
 

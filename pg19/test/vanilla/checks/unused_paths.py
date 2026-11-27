@@ -40,7 +40,7 @@ import subprocess
 import sys
 
 REPO = os.environ["PG_REPO"]
-BASE = os.environ.get("PG_BASE", "origin/REL_19_STABLE")
+BASE = os.environ.get("PG_BASE", "REL_19_0")
 HEAD = os.environ.get("PG_HEAD", "REL_19_STABLE_CLOUDBERRY")
 
 DIRS = ["src/backend", "src/bin", "src/common"]
