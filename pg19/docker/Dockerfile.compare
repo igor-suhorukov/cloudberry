@@ -23,42 +23,40 @@
 # Both PostgreSQL builds in one image, so the vanilla-equivalence checks can
 # run them against each other.  It carries no Cloudberry module: the question
 # these checks ask is how the patched server behaves with nothing loaded.
+#
+# The image is the vanilla server's own, Docker Hub's postgres, with the
+# patched server copied in: PGDG's packages are in place, with every library
+# they link against.  The patched server is the one built without assertions,
+# as PGDG's is.
 
-ARG PG_VANILLA_IMAGE=cloudberry/pg19-vanilla:latest
-ARG PG_PATCHED_IMAGE=cloudberry/pg19-patched:latest
-ARG PG_VANILLA_NOASSERT_IMAGE=cloudberry/pg19-vanilla-noassert:latest
-ARG PG_PATCHED_NOASSERT_IMAGE=cloudberry/pg19-patched-noassert:latest
+ARG PG_VANILLA_IMAGE=postgres:19rc1-trixie
+ARG PG_PATCHED_IMAGE=cloudberry/pg19-patched-noassert:latest
 ARG CB_REF=extension_postgresql_19
 
-FROM ${PG_VANILLA_IMAGE} AS vanilla
 FROM ${PG_PATCHED_IMAGE} AS patched
-FROM ${PG_VANILLA_NOASSERT_IMAGE} AS vanilla-noassert
-FROM ${PG_PATCHED_NOASSERT_IMAGE} AS patched-noassert
 
-FROM debian:trixie-slim
+FROM ${PG_VANILLA_IMAGE}
 ARG CB_REF
 USER root
+# The uid is the host user's as well as Dockerfile.pg's, for git to read the
+# repository check 10 is given, mounted.
 RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
         libreadline8t64 zlib1g libicu76 libssl3t64 liblz4-1 libzstd1 libxml2 libxslt1.1 \
         ca-certificates locales tzdata python3 git abigail-tools diffutils procps valgrind \
     && rm -rf /var/lib/apt/lists/* \
-    && useradd -m -u 1000 -s /bin/bash postgres
+    && usermod -o -u 1000 postgres
 
-COPY --from=vanilla /usr/local/pgsql /pg/vanilla
 COPY --from=patched /usr/local/pgsql /pg/patched
-# Without assertions, for check 9's instruction counts.
-COPY --from=vanilla-noassert /usr/local/pgsql /pg/vanilla-noassert
-COPY --from=patched-noassert /usr/local/pgsql /pg/patched-noassert
 
 # The harness comes out of the branch, as it does for cb-ext, so that what runs
 # is what is committed rather than whatever the working tree happens to hold.
 RUN --mount=type=bind,from=cbsrc,target=/cbsrc,ro \
     mkdir -p /cb && git -C /cbsrc archive "$CB_REF" pg19/test | tar -x -C /cb
 
-ENV PG_VANILLA=/pg/vanilla \
+ENV PG_VANILLA=/usr/lib/postgresql/${PG_MAJOR} \
     PG_PATCHED=/pg/patched \
-    PG_VANILLA_NOASSERT=/pg/vanilla-noassert \
-    PG_PATCHED_NOASSERT=/pg/patched-noassert \
+    PG_VANILLA_NOASSERT=/usr/lib/postgresql/${PG_MAJOR} \
+    PG_PATCHED_NOASSERT=/pg/patched \
     PG_SRC_REPO=/pgsrc \
     TMPDIR=/tmp
 

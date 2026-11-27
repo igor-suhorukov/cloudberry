@@ -1036,10 +1036,10 @@ suites' ORCA passes again over udp2 and the proxy on request
 
 `pg19/test/run.sh` runs every suite; `docker compose -f pg19/docker/compose.yml
 run --rm tests` runs them in the image built from the branches, and
-`... run --rm compare` checks that the patched server still behaves as
-vanilla PostgreSQL 19, both built with the tests' patches -- among the
-checks, the instructions six workloads take on the two built without
-assertions (check 9) -- and `... run --rm meson-vanilla` and
+`... run --rm compare` checks that the patched server, built without
+assertions, still behaves as vanilla PostgreSQL 19, Docker Hub's
+`postgres:19rc1-trixie` -- among the checks, the instructions six workloads
+take on the two (check 9) -- and `... run --rm meson-vanilla` and
 `meson-patched` run PostgreSQL's own tests in each build's tree (check 1).  The suites: the module suites (among them `cluster`,
 a coordinator and two segments, and `hooks`, which drives every hook of the
 core series through a test module); `greenplum`, Cloudberry's
